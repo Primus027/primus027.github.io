@@ -1,4 +1,4 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, type SchemaContext } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
@@ -24,14 +24,35 @@ const posts = defineCollection({
     }),
 });
 
-const pages = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/pages" }),
-  schema: z.object({
+/**
+ * Research & Projects entries: one Markdown file per entry, frontmatter only.
+ * Files starting with "_" are ignored (handy for templates).
+ */
+const entrySchema = ({ image }: SchemaContext) =>
+  z.object({
     title: z.string(),
-    description: z.string().optional(),
-    ogImage: z.string().optional(),
-    canonicalURL: z.string().optional(),
-  }),
+    date: z.coerce.date(),
+    summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    links: z
+      .object({
+        code: z.url().optional(),
+        paper: z.url().optional(),
+        demo: z.url().optional(),
+      })
+      .default({}),
+    thumbnail: image().optional(),
+    draft: z.boolean().optional(),
+  });
+
+const research = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/research" }),
+  schema: entrySchema,
 });
 
-export const collections = { posts, pages };
+const projects = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/projects" }),
+  schema: entrySchema,
+});
+
+export const collections = { posts, research, projects };

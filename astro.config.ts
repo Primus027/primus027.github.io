@@ -25,7 +25,9 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: page =>
-        config.features?.showArchives !== false || !page.endsWith("/archives/"),
+        (config.features?.showArchives !== false ||
+          !page.endsWith("/archives/")) &&
+        (config.features?.search !== false || !page.endsWith("/search/")),
     }),
   ],
   i18n: {
@@ -59,14 +61,28 @@ export default defineConfig({
     plugins: [],
   },
   fonts: [
+    // Site font (served to browsers as woff2).
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "Lora",
+      cssVariable: "--font-lora",
       provider: fontProviders.google(),
-      fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
+      fallbacks: ["Georgia", "serif"],
+      weights: [400, 600, 700],
       styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      formats: ["woff2"],
+      subsets: ["latin"],
+    },
+    // Build-time only: share-image generation (satori) can't read woff2.
+    // No <Font> tag uses this variable, so browsers never load it.
+    {
+      name: "Lora",
+      cssVariable: "--font-lora-og",
+      provider: fontProviders.google(),
+      fallbacks: ["serif"],
+      weights: [400, 700],
+      styles: ["normal"],
+      formats: ["woff"],
+      subsets: ["latin"],
     },
   ],
   env: {

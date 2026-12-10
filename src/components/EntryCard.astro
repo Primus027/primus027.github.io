@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+type Props = CollectionEntry<"research"> | CollectionEntry<"projects">;
+
+const { title, date, summary, tags, links, thumbnail } = Astro.props.data;
+
+const linkList = [
+  { label: "Paper", href: links.paper },
+  { label: "Code", href: links.code },
+  { label: "Demo", href: links.demo },
+].filter((l): l is { label: string; href: string } => Boolean(l.href));
+
+const dateLabel = date.toLocaleDateString("en", {
+  year: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+---
+
+<li class="border-border flex gap-4 border-b py-5 last:border-b-0">
+  {
+    thumbnail && (
+      <Image
+        src={thumbnail}
+        alt=""
+        width={128}
+        height={96}
+        widths={[128, 256]}
+        sizes="128px"
+        class="hidden h-24 w-32 shrink-0 rounded-md object-cover sm:block"
+      />
+    )
+  }
+  <div class="min-w-0">
+    <h3 class="text-lg leading-snug font-semibold">{title}</h3>
+    <div
+      class="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+    >
+      <time datetime={date.toISOString()}>{dateLabel}</time>
+      {
+        tags.length > 0 && (
+          <ul class="flex flex-wrap gap-1.5" aria-label="Tags">
+            {tags.map(tag => (
+              <li class="border-border rounded border px-1.5 py-0.5 text-xs">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+    <p class="mt-2">{summary}</p>
+    {
+      linkList.length > 0 && (
+        <ul class="mt-2 flex flex-wrap gap-x-4 text-sm font-semibold">
+          {linkList.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent decoration-dashed underline-offset-4 hover:underline"
+              >
+                {label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</li>

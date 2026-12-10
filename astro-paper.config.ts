@@ -1,45 +1,48 @@
 import { defineAstroPaperConfig } from "./src/types/config";
 
+/**
+ * Single source of truth for site-wide settings.
+ * `src/config.ts` reads this file and fills in defaults; `astro.config.ts`
+ * uses `site.url` for canonical URLs, Open Graph, sitemap, RSS and robots.txt.
+ */
 export default defineAstroPaperConfig({
   site: {
-    url: "https://astro-paper.pages.dev/",
-    title: "AstroPaper",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
-    author: "Sat Naing",
-    profile: "https://satna.ing",
+    url: "https://primus027.github.io",
+    title: "Farhan's Blog",
+    description:
+      "Biomedical, neuroscience and AI research · Technical projects · Writing on STEM and beyond",
+    author: "Farhan Sadique",
+    profile: "https://github.com/Primus027",
     ogImage: "default-og.jpg",
     lang: "en",
-    timezone: "Asia/Bangkok",
+    timezone: "UTC",
     dir: "ltr",
   },
   posts: {
-    perPage: 4,
-    perIndex: 4,
+    perPage: 10,
+    perIndex: 0,
     scheduledPostMargin: 15 * 60 * 1000,
   },
   features: {
     lightAndDarkMode: true,
     dynamicOgImage: true,
-    showArchives: true,
+    showArchives: false,
     showBackButton: true,
-    editPost: {
-      enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
-    },
-    search: "pagefind",
+    editPost: { enabled: false },
+    search: false,
   },
+  // `name` must match an SVG in src/assets/icons/socials/.
   socials: [
-    { name: "github",   url: "https://github.com/satnaing/astro-paper" },
-    { name: "x",        url: "https://x.com/username" },
-    { name: "linkedin", url: "https://www.linkedin.com/in/username/" },
-    { name: "mail",     url: "mailto:yourmail@gmail.com" },
+    { name: "github", url: "https://github.com/Primus027", linkTitle: "GitHub" },
+    {
+      name: "linkedin",
+      url: "https://www.linkedin.com/in/farhan-sadique-3b2293205",
+      linkTitle: "LinkedIn",
+    },
+    // [TODO: email] uncomment and fill in:
+    // { name: "mail", url: "mailto:[TODO]@example.com", linkTitle: "Email" },
+    // [TODO: Google Scholar] add src/assets/icons/socials/scholar.svg, then:
+    // { name: "scholar", url: "https://scholar.google.com/citations?user=[TODO]", linkTitle: "Google Scholar" },
   ],
-  shareLinks: [
-    { name: "whatsapp", url: "https://wa.me/?text=" },
-    { name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },
-    { name: "x",        url: "https://x.com/intent/post?url=" },
-    { name: "telegram", url: "https://t.me/share/url?url=" },
-    { name: "pinterest", url: "https://pinterest.com/pin/create/button/?url=" },
-    { name: "mail",     url: "mailto:?subject=See%20this%20post&body=" },
-  ],
+  shareLinks: [],
 });

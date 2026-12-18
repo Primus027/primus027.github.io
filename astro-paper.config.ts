@@ -33,14 +33,21 @@ export default defineAstroPaperConfig({
   },
   // `name` must match an SVG in src/assets/icons/socials/.
   socials: [
-    { name: "github", url: "https://github.com/Primus027", linkTitle: "GitHub" },
+    {
+      name: "mail",
+      url: "mailto:2318027@bme.buet.ac.bd",
+      linkTitle: "Email",
+    },
+    {
+      name: "github",
+      url: "https://github.com/Primus027",
+      linkTitle: "GitHub",
+    },
     {
       name: "linkedin",
       url: "https://www.linkedin.com/in/farhan-sadique-3b2293205",
       linkTitle: "LinkedIn",
     },
-    // [TODO: email] uncomment and fill in:
-    // { name: "mail", url: "mailto:[TODO]@example.com", linkTitle: "Email" },
     // [TODO: Google Scholar] add src/assets/icons/socials/scholar.svg, then:
     // { name: "scholar", url: "https://scholar.google.com/citations?user=[TODO]", linkTitle: "Google Scholar" },
   ],

@@ -9,7 +9,7 @@ import { getHomeSections } from "@/utils/getHomeSections";
 import profilePhoto from "@/assets/images/profile.jpg";
 import config from "@/config";
 
-const { site, socials } = config;
+const { socials } = config;
 
 const { research, projects, posts, tabs } = await getHomeSections();
 const visible = new Set(tabs.map(t => t.id));
@@ -17,6 +17,8 @@ const visible = new Set(tabs.map(t => t.id));
 const icons = import.meta.glob<{
   default: (_props: Record<string, unknown>) => unknown;
 }>("/src/assets/icons/socials/*.svg", { eager: true });
+
+const emailUrl = socials.find(s => s.url.startsWith("mailto:"))?.url;
 
 const profileLinks = socials.map(({ name, url, linkTitle }) => ({
   url,
@@ -27,56 +29,39 @@ const profileLinks = socials.map(({ name, url, linkTitle }) => ({
 
 <Layout>
   <Header />
-  <main id="main-content" class="app-layout pb-16">
-    <p
-      class="pt-10 pb-4 text-center text-lg leading-relaxed font-bold sm:pt-14 sm:text-start sm:text-xl"
-    >
-      {site.description}
-    </p>
-
+  <main
+    id="main-content"
+    class="app-layout short:pt-5 short:pb-3 pt-8 pb-10 sm:pt-10 sm:pb-6"
+  >
     <!--
       Tab panels. Without JS every section is shown, stacked.
       With JS, the inline script at the bottom shows one at a time.
     -->
-    <section id="home" data-tab-panel="home" aria-label="Home" class="py-8">
+    <section id="home" data-tab-panel="home" aria-label="Home">
       <div
-        class="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:gap-12"
+        class="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:gap-10"
       >
-        <figure class="shrink-0 text-center">
-          <Picture
-            src={profilePhoto}
-            alt="Photo of Farhan Sadique"
-            widths={[240, 480]}
-            sizes="(min-width: 640px) 240px, 208px"
-            formats={["avif", "webp"]}
-            width={240}
-            height={240}
-            loading="eager"
-            fetchpriority="high"
-            class="size-52 rounded-full object-cover sm:size-60"
-          />
-          <figcaption class="mt-4 text-lg font-semibold">
-            Farhan Sadique
-          </figcaption>
-        </figure>
-
-        <div
-          class="space-y-5 text-center leading-relaxed sm:pt-2 sm:text-start"
-        >
-          <p>
-            Hi! I'm Farhan, currently studying Biomedical Engineering (BME) at
-            BUET. I'm most excited by the places where biomedical engineering,
-            neuroscience and artificial intelligence meet, and I enjoy building
-            technical projects along the way. Here you'll find my research,
-            projects, and writing on STEM and whatever else catches my
-            curiosity.
-          </p>
-          <p class="text-muted-foreground">
-            [TODO: what you're looking for, e.g. "I'm looking for funded MS
-            positions starting Fall 20XX."]
-          </p>
+        <div class="flex shrink-0 flex-col items-center">
+          <figure class="text-center">
+            <Picture
+              src={profilePhoto}
+              alt="Photo of Farhan Sadique"
+              widths={[208, 416]}
+              sizes="208px"
+              formats={["avif", "webp"]}
+              width={208}
+              height={208}
+              loading="eager"
+              fetchpriority="high"
+              class="short:size-44 size-52 rounded-full object-cover"
+            />
+            <figcaption class="mt-3">
+              <span class="block text-lg font-semibold">Farhan Sadique</span>
+              <span class="text-muted-foreground block">BME, BUET</span>
+            </figcaption>
+          </figure>
           <ul
-            class="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:justify-start"
+            class="short:mt-4 short:space-y-1 mt-6 space-y-1.5"
             aria-label="Profile links"
           >
             {
@@ -84,9 +69,9 @@ const profileLinks = socials.map(({ name, url, linkTitle }) => ({
                 <li>
                   <a
                     href={url}
-                    target="_blank"
+                    target={url.startsWith("mailto:") ? undefined : "_blank"}
                     rel="noopener noreferrer me"
-                    class="hover:text-accent inline-flex items-center gap-1.5 font-semibold"
+                    class="hover:text-accent inline-flex items-center gap-2 font-semibold"
                   >
                     {Icon && (
                       <Icon
@@ -101,12 +86,51 @@ const profileLinks = socials.map(({ name, url, linkTitle }) => ({
             }
           </ul>
         </div>
+
+        <div
+          class="short:space-y-3 short:leading-normal space-y-4 leading-relaxed"
+        >
+          <p>
+            Hi! I'm Farhan, a Biomedical Engineering undergraduate at BUET. I
+            work where biomedical engineering, neuroscience and AI meet, and I
+            learn best by building things. On this site you'll find my research,
+            projects, and writing on STEM and whatever else catches my
+            curiosity.
+          </p>
+          <div>
+            <p>I'm interested in working on:</p>
+            <ol class="short:space-y-1 mt-1.5 list-decimal space-y-1.5 ps-6">
+              <li>
+                <strong>Brain–computer interfaces and neurotechnology:</strong>
+                decoding neural signals to restore and extend human ability
+              </li>
+              <li>
+                <strong>Medical imaging and biomedical vision:</strong> from segmentation
+                and 3D reconstruction to efficient vision-language models for clinical
+                data
+              </li>
+              <li>
+                <strong>Machine learning on biological data:</strong> from physiological
+                signals on wearables to molecular-scale simulations
+              </li>
+            </ol>
+          </div>
+          <p>
+            If you're working on something exciting where you think I could
+            contribute, even outside these areas, I'd love to hear from you.
+            Feel free to <a
+              href={emailUrl}
+              class="text-accent decoration-dashed underline-offset-4 hover:underline"
+              >reach out</a
+            >!
+          </p>
+        </div>
       </div>
     </section>
 
     {
       visible.has("research") && (
-        <section id="research" data-tab-panel="research" class="py-8">
+        <section id="research" data-tab-panel="research">
           <h2 class="text-2xl font-bold">Research</h2>
           <ul>
             {research.map(entry => (
@@ -119,7 +143,7 @@ const profileLinks = socials.map(({ name, url, linkTitle }) => ({
 
     {
       visible.has("projects") && (
-        <section id="projects" data-tab-panel="projects" class="py-8">
+        <section id="projects" data-tab-panel="projects">
           <h2 class="text-2xl font-bold">Projects</h2>
           <ul>
             {projects.map(entry => (
@@ -132,7 +156,7 @@ const profileLinks = socials.map(({ name, url, linkTitle }) => ({
 
     {
       visible.has("blog") && (
-        <section id="blog" data-tab-panel="blog" class="py-8">
+        <section id="blog" data-tab-panel="blog">
           <h2 class="text-2xl font-bold">Blog</h2>
           <ul>
             {posts.map(post => (
@@ -177,12 +201,14 @@ const profileLinks = socials.map(({ name, url, linkTitle }) => ({
 
         if (activate() && location.hash) window.scrollTo(0, 0);
 
-        document.querySelectorAll("a[data-tab-link]").forEach(function (a) {
-          a.addEventListener("click", function () {
-            // The router / browser updates the URL; switch the panel right away.
-            setTimeout(activate, 0);
+        document
+          .querySelectorAll("a[data-tab-link], a[data-tab-target]")
+          .forEach(function (a) {
+            a.addEventListener("click", function () {
+              // The router / browser updates the URL; switch the panel right away.
+              setTimeout(activate, 0);
+            });
           });
-        });
 
         if (!window.__tabsBound) {
           window.__tabsBound = true;

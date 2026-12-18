@@ -21,7 +21,7 @@ The homepage `src/pages/index.astro` is one page with tabs: **Home · Research �
 - All tab content is in the HTML. With JS off the sections are shown stacked.
 - A tab with no entries is hidden automatically (`src/utils/getHomeSections.ts`).
 - The nav lives in `src/components/Header.astro`: the site title (normal weight) on the left and the tabs on the right, on every page.
-  On the homepage the title is the page's `<h1>`, and the bold tagline (`site.description`) sits below the line.
+  On the homepage the title is the page's `<h1>`. Clicking the title opens the Home tab (`/#home`).
 
 ## Common tasks
 
@@ -72,7 +72,7 @@ Replace `public/cv.pdf` (keep that exact filename). The CV nav link opens it in 
 
 All in `astro-paper.config.ts` (the only config file you edit). `src/config.ts` just fills in defaults.
 `site.url` drives the canonical URL, Open Graph, sitemap, RSS and robots.txt.
-`site.description` is both the tagline under the homepage title and the meta description.
+`site.description` is the meta / Open Graph description (it isn't shown on the page).
 
 ### Favicon
 
@@ -86,6 +86,13 @@ All in `astro-paper.config.ts` (the only config file you edit). `src/config.ts` 
 - Share images (`src/pages/og.png.ts`, `src/pages/posts/[...slug]/index.png.ts`) load Lora's `woff` files through
   `src/utils/loadOgFonts.ts`, because satori can't read woff2. They come from the separate `--font-lora-og` entry in `astro.config.ts`, which no page loads.
 - Page width: `max-w-app` in `src/styles/global.css` (currently `max-w-4xl`).
+
+## No scrolling on PC
+
+The Home tab must fit on a PC screen without scrolling (checked at 1280×593 up to 1920×969 viewports).
+Phones may scroll. For short PC screens there's a `short:` Tailwind variant (`src/styles/global.css`:
+width ≥ 640px and height ≤ 720px) that tightens the header, footer, photo and intro spacing.
+If you lengthen the Home text, re-check at a 1280×593 viewport. Long Research/Projects lists and blog posts will scroll.
 
 ## Commands
 

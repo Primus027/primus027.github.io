@@ -31,11 +31,16 @@ const Brand = isHome ? "h1" : "div";
 
 <header class="app-layout">
   <div
-    class="border-border flex flex-col items-center gap-x-6 gap-y-2 border-b py-4 sm:flex-row sm:justify-between sm:py-5"
+    class="border-border short:py-3 flex flex-col items-center gap-x-6 gap-y-2 border-b py-4 sm:flex-row sm:justify-between sm:py-5"
   >
-    <!-- The site title is the page's h1 on the homepage, a plain link elsewhere. -->
+    <!--
+      The site title is the page's h1 on the homepage, a plain link elsewhere.
+      It opens the Home tab (instantly on the homepage, like the other tabs).
+    -->
     <Brand class="m-0 text-2xl leading-none font-normal whitespace-nowrap">
-      <a href={homeHref} class="hover:text-accent">{site.title}</a>
+      <a href={tabHref("home")} data-tab-target="home" class="hover:text-accent"
+        >{site.title}</a
+      >
     </Brand>
     <nav aria-label="Main">
       <ul

@@ -5,6 +5,10 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/* PC screens with little height (e.g. 1280×720 laptops): tighter spacing so the
+   Home tab fits without scrolling. Phones (< 640px wide) are unaffected. */
+@custom-variant short (@media (min-width: 40rem) and (max-height: 720px));
+
 @layer base {
   * {
     @apply border-border outline-accent/75;
